@@ -1,0 +1,40 @@
+name: Feature 新功能 / 优化
+description: 提出新功能、体验改版或能力增强
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        标题建议格式：`模块/场景：要实现的目标`（无需写 `[feat]` 前缀，标签会自动添加）
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景与痛点
+      description: 为什么要做这件事？解决谁在什么场景下的什么问题？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 目标方案
+      description: 打算做成什么样？如有设计稿、契约文档或参考链接请附在下方
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准（Definition of Done）
+      description: 用勾选框列出做到哪几条才算完成（人或 AI 接手都将以此为准）
+      value: |
+        - [ ] 核心功能按预期工作
+        - [ ] 边界与异常场景已覆盖
+        - [ ] 相关测试 / 类型检查 / 构建通过
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: 不做范围（可选）
+      description: 明确本期不涉及的内容，避免需求蔓延
+    validations:
+      required: false
