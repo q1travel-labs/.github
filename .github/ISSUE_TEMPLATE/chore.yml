@@ -1,0 +1,31 @@
+name: Chore 重构 / 基建 / 杂项
+description: 技术债清理、依赖升级、CI 优化、文档或工具链维护
+labels: ["chore", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        标题建议格式：`模块/范围：具体维护目标`（无需写 `[chore]` 前缀，标签会自动添加）
+  - type: textarea
+    id: goal
+    attributes:
+      label: 改动目的
+      description: 为什么要做这次维护？预期带来什么收益（提速、降体积、消告警等）？
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: 改动清单
+      value: |
+        - [ ] 步骤 1
+        - [ ] 步骤 2
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: 验证方式
+      description: 跑哪些命令、测试或看什么指标算通过？
+    validations:
+      required: true
