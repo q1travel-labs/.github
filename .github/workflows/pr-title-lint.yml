@@ -1,0 +1,39 @@
+name: PR Title Lint (Reusable)
+
+on:
+  workflow_call:
+
+permissions:
+  pull-requests: read
+
+jobs:
+  lint-title:
+    name: PR title convention
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+          case "$PR_AUTHOR" in
+            "renovate[bot]"|"dependabot[bot]"|"github-actions[bot]")
+              echo "Skipping PR title lint for bot author: $PR_AUTHOR"
+              exit 0
+              ;;
+          esac
+
+          PATTERN="^(feat|fix|chore|docs|refactor|test|ci|perf|style|build|revert)(\([a-z0-9][a-z0-9._/-]*\))?!?: .+$"
+          if [[ "$PR_TITLE" =~ $PATTERN ]]; then
+            echo "OK: $PR_TITLE"
+            exit 0
+          fi
+
+          echo "::error::PR 标题不符合规范: $PR_TITLE"
+          echo "要求格式: type(scope): 简洁中文或英文说明 (#议题号)"
+          echo "  - type 必填，仅限: feat | fix | chore | docs | refactor | test | ci | perf | style | build | revert"
+          echo "  - scope 可选，必须为英文小写字母/数字/短横线（禁止中文 scope，如 feat(登录):）"
+          echo "  - 冒号后须有半角空格，例如: fix(auth): 修复令牌刷新竞态 (#123)"
+          exit 1
