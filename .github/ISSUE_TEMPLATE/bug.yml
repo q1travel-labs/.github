@@ -1,0 +1,54 @@
+name: Bug 缺陷
+description: 反馈功能异常、报错、超时或与预期不符的行为
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        标题建议格式：`模块/页面：具体异常现象`（无需写 `[bug]` 前缀，标签会自动添加）
+  - type: textarea
+    id: summary
+    attributes:
+      label: 现象描述
+      description: 用一两句话说明发生了什么问题
+      placeholder: 例如：提交表单超过 30 秒后超时，页面未展示失败原因
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 列出最小可复现步骤
+      placeholder: |
+        1. 进入 ...
+        2. 点击 ...
+        3. 观察到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: 预期结果 vs 实际结果
+      placeholder: |
+        - 预期：...
+        - 实际：...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 日志 / 截图 / 相关线索
+      description: 报错堆栈、请求 ID、截图或关联 Issue/PR 链接
+    validations:
+      required: false
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 建议优先级
+      options:
+        - P2（正常排期）
+        - P1（本周必修）
+        - P0（阻塞生产，立刻处理）
+        - P3（有空再修）
+    validations:
+      required: false
