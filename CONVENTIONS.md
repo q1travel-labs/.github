@@ -26,3 +26,61 @@
 - **类型（必选 1 个）**：`bug` / `enhancement` / `chore` / `documentation` / `question`
 - **优先级（必选 1 个）**：`P0`（阻塞生产）/ `P1`（本周）/ `P2`（排队）/ `P3`（以后）
 - **流转状态**：`needs-triage` / `needs-info` / `ready-for-agent` / `ready-for-human`
+
+## 4. `.gitignore` 基线规范（全组织统一）
+
+参考硅谷团队通行的「三层分工 + 默认全拦密钥」原则：
+
+- **本机全局（`~/.gitignore_global`）**：个人电脑系统与编辑器偏好（`.DS_Store`、`*.swp` 等）。
+- **仓库级（`<repo>/.gitignore`）**：统一采用下方基线，再按技术栈（Next.js / NestJS / Vite / Chrome 扩展 / Wrangler / Playwright）追加 2–5 行特有产物目录；**禁止**整段粘贴无关语言/框架模板。
+- **两条硬线**：
+  1. **密钥默认全拦、只白名单放行示例**：统一写 `.env` + `.env.*` + `!.env.example`（再加 `*.pem`、`*.key`、`.dev.vars*`），不要只枚举 `.env.local` 等固定文件名；同时由 `gitleaks` 门禁做第二道防线。
+  2. **AI 与工作树状态隔离**：团队共享规范入库（`AGENTS.md`、`.claude/agents/`），本机临时状态一律忽略（`/.local/`、`/.worktrees/`、`/.ci-worktrees/`、`/.claude/worktrees/`、`/.claude/settings.local.json`）。
+
+```gitignore
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & TypeScript
+dist/
+build/
+*.tsbuildinfo
+
+# Test & coverage
+coverage/
+.nyc_output/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & temp
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.tmp/
+tmp/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Local AI agent & worktree state
+/.local/
+/.worktrees/
+/.ci-worktrees/
+/.claude/worktrees/
+/.claude/settings.local.json
+```
