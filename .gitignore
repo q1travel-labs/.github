@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & temp
+logs/
+*.log
+.tmp/
+tmp/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Local AI agent & worktree state
+/.local/
+/.worktrees/
+/.ci-worktrees/
+/.claude/worktrees/
+/.claude/settings.local.json
