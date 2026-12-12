@@ -10,3 +10,5 @@ permissions:
 jobs:
   pr-title:
     uses: ./.github/workflows/pr-title-lint.yml
+    with:
+      runner: '"ubuntu-latest"'
