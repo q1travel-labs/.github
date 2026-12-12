@@ -2,6 +2,12 @@ name: PR Title Lint (Reusable)
 
 on:
   workflow_call:
+    inputs:
+      runner:
+        # 组织自托管执行器不对公开仓库开放，公开仓库调用时传 '"ubuntu-latest"'。
+        description: runs-on 的 JSON 值
+        type: string
+        default: '["self-hosted","q1-light"]'
 
 permissions:
   pull-requests: read
@@ -9,7 +15,7 @@ permissions:
 jobs:
   lint-title:
     name: PR title convention
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(inputs.runner) }}
     timeout-minutes: 5
     steps:
       - name: Validate PR title

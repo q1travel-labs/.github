@@ -20,6 +20,7 @@
 - 允许 `type`：`feat` | `fix` | `chore` | `docs` | `refactor` | `test` | `ci` | `perf` | `style` | `build` | `revert`
 - `scope` 可选，但必须是**英文小写**（禁止中文 scope）；冒号后必须有半角空格
 - 机器人账号（`renovate[bot]`、`dependabot[bot]`、`github-actions[bot]`）自动放行
+- 默认跑在组织自托管执行器 `q1-light`；公开仓库用不了自托管执行器，调用时传 `with: runner: '"ubuntu-latest"'`
 
 ## 3. 核心标签体系（全组织统一）
 
